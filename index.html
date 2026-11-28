@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hi-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#060821" />
+    <title>Madam Ji Ka Aasman</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>💖</text></svg>"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="globe" aria-label="3D dharti aur chaand" hidden></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <button id="pin" aria-label="Madam ji ki location" hidden><span>📍</span><b>Madam ji</b></button>
+    <div id="stars"></div>
+
+    <section class="screen" id="earthUI" hidden>
+      <div class="etop" aria-live="polite">
+        <h2 id="eTitle"></h2>
+        <p id="eSub"></p>
+      </div>
+      <button id="eGo" hidden></button>
+    </section>
+
+    <section class="screen" id="lock">
+      <h2>Sirf madam ji ke liye 🔒</h2>
+      <p>Apna 4 ank ka PIN daalo</p>
+      <div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p id="msg" aria-live="polite"></p>
+      <div id="pad"></div>
+    </section>
+
+    <section class="screen" id="intro" hidden>
+      <img class="photo" id="introPhoto" alt="Ek pyaara pal" src="images/photo.jpg" />
+      <h1 id="name"></h1>
+      <p>Aaj raat ka yeh aasman sirf aapke liye sajaya hai.</p>
+      <button id="start">Aasman kholo ✨</button>
+    </section>
+
+    <section class="screen" id="skyText" hidden>
+      <h2>Har taare mein ek baat</h2>
+      <p>
+        Chamakte taare ko chhuo. Aasman ghumane ke liye ungli se kheencho.<br /><span
+          id="count"
+          aria-live="polite"
+        ></span>
+      </p>
+    </section>
+
+    <section class="screen" id="heartText" hidden>
+      <h2 id="heartTitle">Saare taare mil gaye</h2>
+      <p id="heartSub">Dekho, inse kya bana. Ise ghuma kar bhi dekho.</p>
+    </section>
+
+    <section class="screen bottom" id="toQuestion" hidden><button id="ask">Ek sawaal hai 💌</button></section>
+
+    <section class="screen bottom" id="question" hidden>
+      <h2>Kya tum hamesha mere saath rahogi?</h2>
+      <div id="answers"><button id="yes">Haan 💖</button><button id="no">Nahi</button></div>
+    </section>
+
+    <section class="screen bottom" id="done" hidden>
+      <button id="toEarth">Madam ji ki location dekho 🌍</button><button id="again" hidden>Dobara dekho</button>
+    </section>
+
+    <div id="memory" hidden><img class="photo" id="endPhoto" alt="Ek pyaara pal" /></div>
+
+    <div id="veil" hidden>
+      <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+        <h2 id="cardTitle"></h2>
+        <p id="cardText"></p>
+        <button id="close"></button>
+      </div>
+    </div>
+
+    <button id="sound" aria-pressed="false">♪ Music: Off</button>
+
+    <script src="js/config.js"></script>
+    <script src="js/earth-texture.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
