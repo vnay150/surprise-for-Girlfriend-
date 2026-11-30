@@ -1,0 +1,590 @@
+/* buniyadi settings */
+:root {
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+body {
+  margin: 0;
+  font-size: 14px;
+}
+[hidden] {
+  display: none !important;
+}
+/* Layout: full-screen 3D sky on canvas; text at top, cards and buttons float over it. Single night look. */
+:root {
+  --night: #060821;
+  --dusk: #241650;
+  --ice: #e8edff;
+  --gold: #ffd68a;
+  --rose: #ff6f9f;
+  --glass: rgba(22, 18, 58, 0.82);
+  --script: "Great Vibes", "Segoe Script", cursive;
+  --body: "Quicksand", "Trebuchet MS", sans-serif;
+  color-scheme: dark;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: var(--night);
+  color: var(--ice);
+  font-family: var(--body);
+  font-weight: 500;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(ellipse at 20% 15%, #33206b 0, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, #4a1b4f 0, transparent 50%), var(--night);
+}
+#sky:active {
+  cursor: grabbing;
+}
+.screen {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  text-align: center;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.screen button,
+.card {
+  pointer-events: auto;
+}
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--script);
+  font-weight: 400;
+  text-wrap: balance;
+  text-shadow: 0 0 24px rgba(255, 111, 159, 0.65);
+}
+h1 {
+  font-size: clamp(3.6rem, 17vw, 7rem);
+  line-height: 1.1;
+}
+h2 {
+  font-size: clamp(2.1rem, 9vw, 3.4rem);
+  line-height: 1.2;
+}
+p {
+  margin: 8px auto;
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  text-shadow: 0 1px 8px #000;
+}
+button {
+  font: 700 1rem var(--body);
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 26px;
+  cursor: pointer;
+  color: #2a0b22;
+  background: linear-gradient(180deg, #ffd0de, var(--rose));
+  box-shadow:
+    0 5px 0 #a82f5f,
+    0 10px 28px rgba(255, 111, 159, 0.45);
+}
+button:active {
+  translate: 0 3px;
+  box-shadow:
+    0 2px 0 #a82f5f,
+    0 5px 14px rgba(255, 111, 159, 0.4);
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+#intro {
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: radial-gradient(circle, rgba(6, 8, 33, 0.75), rgba(6, 8, 33, 0.15) 70%);
+}
+#intro button {
+  margin-top: 18px;
+}
+#skyText,
+#heartText {
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+}
+#count {
+  color: var(--gold);
+  font-weight: 700;
+}
+.bottom {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+}
+.star {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 50%;
+}
+.star:active {
+  translate: 0;
+  box-shadow: none;
+}
+#veil {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  background: rgba(4, 5, 22, 0.5);
+  perspective: 900px;
+}
+.card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 24px 32px;
+  border-radius: 26px;
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid rgba(255, 214, 138, 0.45);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(255, 111, 159, 0.3);
+  animation: flip 0.75s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  transform-style: preserve-3d;
+}
+.card h2 {
+  color: var(--gold);
+  transform: translateZ(40px);
+}
+.card p {
+  font-size: 1.18rem;
+  margin-bottom: 24px;
+  transform: translateZ(22px);
+}
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: rotateY(-100deg) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#answers {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+#yes {
+  transition: scale 0.25s;
+}
+#no {
+  background: linear-gradient(180deg, #fff, #b9c1ee);
+  color: #1d1a45;
+  box-shadow: 0 5px 0 #6a70a8;
+}
+#no.away {
+  position: fixed;
+  z-index: 6;
+  transition:
+    left 0.22s,
+    top 0.22s;
+  white-space: nowrap;
+}
+#sound {
+  position: fixed;
+  z-index: 7;
+  right: calc(env(safe-area-inset-right, 0px) + 16px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  color: var(--ice);
+  background: var(--glass);
+  border: 1px solid rgba(232, 237, 255, 0.35);
+  box-shadow: none;
+}
+#lock {
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#lock h2 {
+  color: var(--gold);
+}
+#dots {
+  display: flex;
+  gap: 16px;
+  margin: 10px 0 6px;
+}
+#dots i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid var(--rose);
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+#dots i.on {
+  background: var(--rose);
+  box-shadow: 0 0 14px var(--rose);
+}
+#msg {
+  min-height: 1.6em;
+  color: var(--gold);
+  margin: 4px 0 10px;
+}
+#pad {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  gap: 12px 18px;
+  pointer-events: auto;
+}
+#pad button {
+  width: 68px;
+  height: 56px;
+  padding: 0;
+  border-radius: 18px;
+  font-size: 1.35rem;
+  color: var(--ice);
+  background: linear-gradient(180deg, #43358a, #241a55);
+  box-shadow:
+    0 5px 0 #110c30,
+    0 8px 18px rgba(0, 0, 0, 0.4);
+}
+#pad button:active {
+  box-shadow: 0 2px 0 #110c30;
+}
+.shake {
+  animation: shake 0.45s;
+}
+@keyframes shake {
+  20%,
+  60% {
+    translate: -12px 0;
+  }
+  40%,
+  80% {
+    translate: 12px 0;
+  }
+}
+.photo {
+  display: block;
+  box-sizing: border-box;
+  aspect-ratio: 6/5;
+  max-width: 86vw;
+  object-fit: cover;
+  border: 5px solid #fff;
+  border-radius: 20px;
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(255, 111, 159, 0.7);
+  animation: float 6s ease-in-out infinite;
+}
+#intro .photo {
+  height: min(32vh, 300px);
+}
+#memory {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+#memory .photo {
+  animation:
+    pop 1s cubic-bezier(0.2, 0.9, 0.25, 1.2) both,
+    float 6s 1s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: perspective(700px) rotateY(-14deg) rotateX(4deg);
+  }
+  50% {
+    transform: perspective(700px) rotateY(14deg) rotateX(-3deg) translateY(-6px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateY(180deg) scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(700px) rotateY(-14deg) rotateX(4deg);
+  }
+}
+@media (max-height: 620px) {
+  #intro .photo {
+    height: 24vh;
+  }
+  #intro h1 {
+    font-size: 3rem;
+  }
+  #pad {
+    grid-template-columns: repeat(3, 60px);
+    gap: 8px 14px;
+  }
+  #pad button {
+    width: 60px;
+    height: 44px;
+  }
+  #lock p:not(#msg) {
+    display: none;
+  }
+}
+#globe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  touch-action: none;
+  cursor: grab;
+}
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+#earthUI {
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+}
+#earthUI .etop {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+}
+#earthUI h2 {
+  font-size: clamp(1.9rem, 8vw, 3rem);
+}
+#eGo {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+}
+#eGo:active {
+  translate: -50% 3px;
+}
+#pin {
+  position: fixed;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 90px;
+  height: 96px;
+  margin: -62px 0 0 -45px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #fff;
+}
+#pin:active {
+  translate: 0;
+  box-shadow: none;
+}
+#pin span {
+  font-size: 48px;
+  line-height: 62px;
+  animation: hop 1s ease-in-out infinite;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.6));
+}
+#pin b {
+  font-size: 0.85rem;
+  background: var(--glass);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 2px 12px;
+  margin-top: 6px;
+}
+#pin::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 25px;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--rose);
+  animation: ping 1.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes hop {
+  50% {
+    translate: 0 -10px;
+  }
+}
+@keyframes ping {
+  from {
+    scale: 0.2;
+    opacity: 1;
+  }
+  to {
+    scale: 1.8;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pin span,
+  #pin::after {
+    animation: none;
+  }
+  .card,
+  .photo,
+  #memory .photo,
+  .shake {
+    animation: none;
+  }
+  #no.away {
+    transition: none;
+  }
+}
+/* chhoti aur tedhi (landscape) screen */
+@media (max-height: 520px) {
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 1.8rem;
+  }
+  p {
+    margin: 4px auto;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  button {
+    font-size: 0.9rem;
+    padding: 9px 18px;
+  }
+  #skyText,
+  #heartText,
+  #earthUI .etop {
+    top: calc(env(safe-area-inset-top, 0px) + 6px);
+  }
+  #earthUI h2 {
+    font-size: 1.7rem;
+  }
+  .bottom {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 56px);
+  }
+  #eGo {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 54px);
+  }
+  .star {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+  }
+  #intro {
+    gap: 4px;
+  }
+  #intro button {
+    margin-top: 6px;
+  }
+  .card {
+    padding: 18px 20px 22px;
+  }
+  .card p {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+  #sound {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .bottom,
+  #eGo {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  }
+  #lock {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    column-gap: 36px;
+  }
+  #lock > * {
+    grid-column: 1;
+    justify-self: center;
+  }
+  #lock h2 {
+    align-self: end;
+  }
+  #lock #pad {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+@media (max-width: 360px) {
+  #sound {
+    padding: 7px 11px;
+    font-size: 0.75rem;
+  }
+  #answers {
+    gap: 10px;
+  }
+}
+/* badi screen */
+@media (min-width: 1100px) and (min-height: 800px) {
+  p {
+    font-size: 1.2rem;
+  }
+  button {
+    font-size: 1.15rem;
+  }
+  #pad button {
+    font-size: 1.5rem;
+  }
+  .card {
+    max-width: 440px;
+  }
+}
